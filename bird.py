@@ -1,6 +1,7 @@
 from pico2d import *
 import game_world
 import game_framework
+import random
 
 PIXEL_PER_METER = (10.0 / 0.3)  # 10 pixel 30 cm
 WINGFLAPRATE=2
@@ -9,12 +10,12 @@ BIRDSPEEDMPS=BIRDSPEEDKMPH*1000.0/3600.0
 BIRDSPEEDPPS=BIRDSPEEDMPS*PIXEL_PER_METER
 class Bird:
     image = None
-
-    def __init__(self, x = 400, y = 300, face_direction=1):
+    def __init__(self, x = random.randint(-300,300), y = random.randint(350,450), face_direction=1):
         if Bird.image == None:
             Bird.image = load_image('bird_animation.png')
         self.x, self.y, self.face_direction = x, y, face_direction
-        self.frame=0
+        print(f'{x},{y}')
+        self.frame=random.randint(0,13)
         self.framedetection=0
 
     def draw(self):
@@ -27,9 +28,6 @@ class Bird:
 
     def update(self):
         self.frame=(self.frame+WINGFLAPRATE*14*game_framework.frame_time)%14
-        if int(self.framedetection) != int(self.frame):
-            print(f'{int(self.frame % 5)},{int(self.frame / 5)}')
-            self.framedetection = self.frame
 
         self.x += self.face_direction*BIRDSPEEDPPS*game_framework.frame_time
         if (self.x>1600+40 and self.face_direction>0) or (self.x<-40 and self.face_direction<=0):
