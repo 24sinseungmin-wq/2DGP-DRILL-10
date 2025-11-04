@@ -34,9 +34,9 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    for i in range(10):
-        bird = Bird(int(100 - random.random()%200),int(100 - random.random()%50),1)
-        game_world.add_object(bird,2)
+    flock = [Bird(random.randint(-440,-40),random.randint(250,350),1) for i in range(10)]
+    game_world.add_objects(flock,2)
+
 
 def update():
     game_world.update()
